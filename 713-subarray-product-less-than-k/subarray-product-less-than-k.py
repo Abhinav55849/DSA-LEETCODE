@@ -1,5 +1,5 @@
 class Solution:
-    def numSubarrayProductLessThanK(self, nums: list[int], k: int) -> int:
+    def numSubarrayProductLessThanK(self, nums, k):
         if k <= 1:
             return 0
 
