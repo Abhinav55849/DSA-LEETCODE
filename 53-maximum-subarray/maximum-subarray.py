@@ -1,16 +1,13 @@
-class Solution(object):
-    def maxSubArray(self, nums):
-        """
-        :type nums: List[int]
-        :rtype: int
-        """
-        max_sum = nums[0]
-        curr_sum = 0
-        for num in nums:
-            curr_sum += num
-            if curr_sum > max_sum:
-                max_sum = curr_sum
-            if curr_sum < 0:
-                curr_sum = 0
-        return max_sum
+class Solution:
+    def maxSubArray(self, nums: list[int]) -> int:
+        i = 0
+        bestending = nums[0]
+        ans = nums[0]
+        for i in range(1,len(nums)):
+            b1 = bestending + nums[i]
+            b2 = nums[i]
+            
+            bestending = max(b1,b2)
+            ans = max(ans,bestending)
+        return ans
         
